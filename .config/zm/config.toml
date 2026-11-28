@@ -26,7 +26,7 @@ apps = [
 
 [audio]
 # zm keeps the default output and input on the first connected device in each list,
-# and switches back if macOS or an app changes them (menu bar ZM > Pause audio pinning to pick
+# and switches back if macOS or an app changes them (menu bar ZM > Pause audio changes to pick
 # by hand). A device missing from a list is never used for that direction. Alert
 # sounds follow the output.
 # Entries: { uid = "..." } (exact, survives renames) or { name = "..." } (ignoring case);
@@ -42,6 +42,12 @@ input = [
   { name = "Yeti Stereo Microphone" },
   { uid = "34-0E-22-8C-38-CC:input" },        # zpods mic (puts the AirPods in call quality while recording)
   { uid = "BuiltInMicrophoneDevice" },        # MacBook Pro Microphone
+]
+# The output volume (percent) a device gets each time it connects or is plugged in, not
+# when zm starts. After that the volume is yours. Paused with the rest of [audio].
+volume_on_connect = [
+  { uid = "34-0E-22-8C-38-CC:output", volume = 60 },      # zpods (AirPods)
+  { uid = "BuiltInHeadphoneOutputDevice", volume = 60 },  # the headphone jack
 ]
 
 [dns]
