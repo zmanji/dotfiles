@@ -30,13 +30,12 @@ apps = [
 # by hand). A device missing from a list is never used for that direction. Alert
 # sounds follow the output.
 # Entries: { uid = "..." } (exact, survives renames) or { name = "..." } (ignoring case);
-# a plain string matches either. `make audio-devices` in the zm repo lists both. A name in
-# both lists, like the Yeti's, means its output half in `output` and its mic in `input`.
+# a plain string matches either. `make audio-devices` in the zm repo lists both. A name
+# matches per direction: the Yeti is only in `input`, so its headphone jack is never used.
 output = [
   { uid = "34-0E-22-8C-38-CC:output" },       # zpods (AirPods)
   { uid = "BuiltInHeadphoneOutputDevice" },   # External Headphones (the headphone jack)
   { uid = "BuiltInSpeakerDevice" },           # MacBook Pro Speakers
-  { name = "Yeti Stereo Microphone" },        # the Yeti's headphone jack
 ]
 input = [
   { name = "Yeti Stereo Microphone" },
