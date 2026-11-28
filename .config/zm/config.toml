@@ -47,7 +47,7 @@ input = [
 # when zm starts. After that the volume is yours. Paused with the rest of [audio].
 volume_on_connect = [
   { uid = "34-0E-22-8C-38-CC:output", volume = 60 },      # zpods (AirPods)
-  { uid = "BuiltInHeadphoneOutputDevice", volume = 60 },  # the headphone jack
+  { uid = "BuiltInHeadphoneOutputDevice", volume = 40 },  # the headphone jack
 ]
 
 [dns]
