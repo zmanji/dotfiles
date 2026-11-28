@@ -13,6 +13,7 @@ apps = [
   "com.yahoo.finance",                   # Yahoo Finance (iPhone app)
   "com.markmcguill.strongbox.pro",       # Strongbox
   "com.apple.finder",                    # Finder
+  "com.zmanji.zreader",                  # zreader (RSS reader)
 ]
 
 [quit_on_close]
