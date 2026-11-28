@@ -81,3 +81,12 @@ disconnect_on_sleep = ["34:0E:22:8C:38:CC"]   # zpods (AirPods)
 [tiling]
 # Karabiner (send_user_command) moves the focused window: left/right cycle 1/2, 1/3, 2/3.
 enabled = true
+
+[battery]
+# A battery item in the menu bar for these devices, and a banner when a part drops to a
+# threshold (once per threshold until it charges). AirPods by Bluetooth address (System
+# Information > Bluetooth; zm shows macOS's name for it): each bud and the case against
+# thresholds; no thresholds, no banners. `refresh` (seconds, default 60).
+devices = [
+  { kind = "airpods", address = "34:0E:22:8C:38:CC", thresholds = [20, 10, 5] },
+]
