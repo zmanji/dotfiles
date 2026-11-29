@@ -515,11 +515,8 @@ def generate_kitty() -> list[Rule]:
     )
 
     def kitty_command(cmd):
-        # kitty listens on ~/.run/kitty-{kitty_pid}.socket (kitty.conf); with
-        # --single-instance the newest socket is the running kitty
         kitty_command_prefix = (
-            "/opt/homebrew/bin/kitty @ "
-            '--to="unix:$(ls -t /Users/zmanji/.run/kitty-*.socket | head -1)" '
+            "/opt/homebrew/bin/kitty @ --to=unix:/Users/zmanji/.run/kitty.socket "
         )
         return ToKey(shell_command=kitty_command_prefix + cmd)
 

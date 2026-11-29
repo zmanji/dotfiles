@@ -1,1 +1,1 @@
---single-instance
+--listen-on=unix:$HOME/.run/kitty.socket --single-instance
