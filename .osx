@@ -38,11 +38,11 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 # Enable Dark Mode
 defaults write NSGlobalDomain AppleInterfaceStyle Dark
 
-# Graphite instead of Blue system color
-defaults write NSGlobalDomain AppleAquaColorVariant -int 6
-# Graphite accent and highlight colors; the values are what System Settings
-# writes when Graphite is picked in Appearance
-defaults write NSGlobalDomain AppleAccentColor -int -1
+# Multicolor accent: System Settings removes AppleAccentColor and sets
+# AppleAquaColorVariant to 1 when Multicolor is picked in Appearance
+defaults delete NSGlobalDomain AppleAccentColor 2>/dev/null
+defaults write NSGlobalDomain AppleAquaColorVariant -int 1
+# Graphite text highlight color, as System Settings writes it
 defaults write NSGlobalDomain AppleHighlightColor -string "0.847059 0.847059 0.862745 Graphite"
 
 # Liquid Glass (Tahoe and later): 90% Tinted rather than Clear
