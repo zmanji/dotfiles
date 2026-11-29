@@ -92,3 +92,5 @@ devices = [
   { kind = "airpods", address = "34:0E:22:8C:38:CC", thresholds = [20, 10, 5] },
   { kind = "logitech", serial = "2403AP0AT488", thresholds = [20, 10, 5] },   # MX Master 3S
 ]
+
+[spotify]
