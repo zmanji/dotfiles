@@ -51,6 +51,10 @@ defaults write NSGlobalDomain NSGlassTintAmount -float 0.9
 # Smaller window corner radius, closer to Sequoia (undocumented key)
 defaults write -g NSConvolutionOverride1 -float 10
 
+# Non-floating sidebars (Tahoe-era undocumented key; the string is not found in
+# macOS 27's shared cache, so it may be a no-op there)
+defaults write -g NSSplitViewItemSidebarDefaultsToFloatingAppearance -bool false
+
 # Show menu bar background (Tahoe and later, Menu Bar settings)
 defaults write NSGlobalDomain SLSMenuBarUseBlurredAppearance -bool true
 
