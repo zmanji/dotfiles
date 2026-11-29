@@ -45,6 +45,9 @@ defaults write NSGlobalDomain AppleAquaColorVariant -int 6
 defaults write NSGlobalDomain AppleAccentColor -int -1
 defaults write NSGlobalDomain AppleHighlightColor -string "0.847059 0.847059 0.862745 Graphite"
 
+# Liquid Glass (Tahoe and later): 90% Tinted rather than Clear
+defaults write NSGlobalDomain NSGlassTintAmount -float 0.9
+
 # Enable full keyboard access for all controls (e.g. enable Tab in modal dialogs)
 # 2 = on for Sonoma and later (3 was the value on older macOS)
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
