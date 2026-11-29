@@ -48,6 +48,9 @@ defaults write NSGlobalDomain AppleHighlightColor -string "0.847059 0.847059 0.8
 # Liquid Glass (Tahoe and later): 90% Tinted rather than Clear
 defaults write NSGlobalDomain NSGlassTintAmount -float 0.9
 
+# Smaller window corner radius, closer to Sequoia (undocumented key)
+defaults write -g NSConvolutionOverride1 -float 10
+
 # Show menu bar background (Tahoe and later, Menu Bar settings)
 defaults write NSGlobalDomain SLSMenuBarUseBlurredAppearance -bool true
 
