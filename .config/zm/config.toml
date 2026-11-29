@@ -86,7 +86,9 @@ enabled = true
 # A battery item in the menu bar for these devices, and a banner when a part drops to a
 # threshold (once per threshold until it charges). AirPods by Bluetooth address (System
 # Information > Bluetooth; zm shows macOS's name for it): each bud and the case against
-# thresholds; no thresholds, no banners. `refresh` (seconds, default 60).
+# thresholds; no thresholds, no banners. The MX Master 3S by serial (on its label; on the
+# Bolt receiver or Bluetooth). `refresh` (seconds, default 60).
 devices = [
   { kind = "airpods", address = "34:0E:22:8C:38:CC", thresholds = [20, 10, 5] },
+  { kind = "logitech", serial = "2403AP0AT488", thresholds = [20, 10, 5] },   # MX Master 3S
 ]
