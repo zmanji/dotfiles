@@ -94,6 +94,3 @@ devices = [
 ]
 
 [spotify]
-
-[chatgpt]
-enabled = true
