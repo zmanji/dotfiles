@@ -55,6 +55,10 @@ defaults write -g NSConvolutionOverride1 -float 10
 # macOS 27's shared cache, so it may be a no-op there)
 defaults write -g NSSplitViewItemSidebarDefaultsToFloatingAppearance -bool false
 
+# No icons next to menu items (Tahoe-era undocumented key; the string is not
+# found in macOS 27's shared cache, so it may be a no-op there)
+defaults write -g NSMenuEnableActionImages -bool false
+
 # Show menu bar background (Tahoe and later, Menu Bar settings)
 defaults write NSGlobalDomain SLSMenuBarUseBlurredAppearance -bool true
 
