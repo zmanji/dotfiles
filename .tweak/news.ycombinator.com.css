@@ -3,6 +3,10 @@
  * and then amended.
  */
 
+html {
+    zoom: 1.33;
+}
+
 body {
     background-color: #262626 !important;
 }
@@ -36,18 +40,3 @@ body, td, .default, .admin, .admin td, .title, .subtext, .subtext td, .yclinks, 
 {
   font-family: -apple-system, BlinkMacSystemFont !important;
 }
-
-.title {
-  font-size: 12pt !important;
-}
-
-.comment {
-  font-size: 11pt !important;
-}
-
-
-.subtext, .pagetop {
-  font-size: 10pt !important;
-}
-
-
