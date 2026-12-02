@@ -14,6 +14,7 @@ apps = [
   "com.markmcguill.strongbox.pro",       # Strongbox
   "com.apple.finder",                    # Finder
   "com.zmanji.zreader",                  # zreader (RSS reader)
+  "com.mitchellh.ghostty",               # Ghostty
 ]
 
 [quit_on_close]
