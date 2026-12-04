@@ -13,6 +13,7 @@ class Ident:
     product_id: Optional[int] = None
     vendor_id: Optional[int] = None
     is_built_in_keyboard: Optional[bool] = None
+    serial_number: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -130,10 +131,15 @@ imprint_kb_cond = Condition(
     identifiers=[Ident(product_id=0, vendor_id=17241)],
 )
 
-logitech_bolt_receiver = Condition(
-    description="Logitech Bolt",
+# MX Master 3S over the Bolt receiver or Bluetooth. Over Bolt karabiner only sees
+# the receiver (no serial); over Bluetooth it sees the mouse and its serial.
+mx_master = Condition(
+    description="MX Master 3S",
     _type="device_if",
-    identifiers=[Ident(product_id=50504, vendor_id=1133)],
+    identifiers=[
+        Ident(product_id=50504, vendor_id=1133),
+        Ident(product_id=45108, vendor_id=1133, serial_number="5A4BDE81"),
+    ],
 )
 
 
@@ -170,7 +176,7 @@ def generate_cmd_window_switch() -> list[Rule]:
             description="Use logitech mouse gesture button for Alt-Tab",
             manipulators=[
                 Manipulator(
-                    conditions=[logitech_bolt_receiver],
+                    conditions=[mx_master],
                     _from=mouse_side,
                     to=[
                         ToKey(shell_command="/Applications/AltTab.app/Contents/MacOS/AltTab --show=0")
@@ -287,7 +293,7 @@ def generate_imessage() -> list[Rule]:
             description="[iMessage] use logitech mouse back to naviagate down conversation list",
             manipulators=[
                 Manipulator(
-                    conditions=[imessage_cond, logitech_bolt_receiver],
+                    conditions=[imessage_cond, mx_master],
                     _from=mouse_back,
                     to=[ToKey(key_code="tab", modifiers=["left_control"])],
                 )
@@ -297,7 +303,7 @@ def generate_imessage() -> list[Rule]:
             description="[iMessage] use logitech mouse forward to naviagate up conversation list",
             manipulators=[
                 Manipulator(
-                    conditions=[imessage_cond, logitech_bolt_receiver],
+                    conditions=[imessage_cond, mx_master],
                     _from=mouse_forward,
                     to=[ToKey(key_code="tab", modifiers=["left_control", "shift"])],
                 )
@@ -670,7 +676,7 @@ def generate_kitty() -> list[Rule]:
             description="[kitty] use logitech mouse forward is next tab",
             manipulators=[
                 Manipulator(
-                    conditions=[cond, logitech_bolt_receiver],
+                    conditions=[cond, mx_master],
                     _from=mouse_forward,
                     to=[kitty_command("kitten tab.py next")],
                 )
@@ -680,7 +686,7 @@ def generate_kitty() -> list[Rule]:
             description="[kitty] use logitech mouse back is prev tab",
             manipulators=[
                 Manipulator(
-                    conditions=[cond, logitech_bolt_receiver],
+                    conditions=[cond, mx_master],
                     _from=mouse_back,
                     to=[kitty_command("kitten tab.py previous")],
                 )
