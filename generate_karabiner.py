@@ -13,7 +13,6 @@ class Ident:
     product_id: Optional[int] = None
     vendor_id: Optional[int] = None
     is_built_in_keyboard: Optional[bool] = None
-    serial_number: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -131,15 +130,13 @@ imprint_kb_cond = Condition(
     identifiers=[Ident(product_id=0, vendor_id=17241)],
 )
 
-# MX Master 3S over the Bolt receiver or Bluetooth. Over Bolt karabiner only sees
-# the receiver (no serial); over Bluetooth it sees the mouse and its serial.
+# MX Master 3S, used only over the Bolt receiver. Karabiner only sees the
+# receiver (no serial). Not over Bluetooth: grabbing the Bluetooth mouse locks
+# zm out of its HID++ channel.
 mx_master = Condition(
-    description="MX Master 3S",
+    description="MX Master 3S (Bolt)",
     _type="device_if",
-    identifiers=[
-        Ident(product_id=50504, vendor_id=1133),
-        Ident(product_id=45108, vendor_id=1133, serial_number="5A4BDE81"),
-    ],
+    identifiers=[Ident(product_id=50504, vendor_id=1133)],
 )
 
 

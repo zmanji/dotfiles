@@ -1376,16 +1376,11 @@
                                     },
                                     {
                                         "type": "device_if",
-                                        "description": "MX Master 3S",
+                                        "description": "MX Master 3S (Bolt)",
                                         "identifiers": [
                                             {
                                                 "product_id": 50504,
                                                 "vendor_id": 1133
-                                            },
-                                            {
-                                                "product_id": 45108,
-                                                "vendor_id": 1133,
-                                                "serial_number": "5A4BDE81"
                                             }
                                         ]
                                     }
@@ -1415,16 +1410,11 @@
                                     },
                                     {
                                         "type": "device_if",
-                                        "description": "MX Master 3S",
+                                        "description": "MX Master 3S (Bolt)",
                                         "identifiers": [
                                             {
                                                 "product_id": 50504,
                                                 "vendor_id": 1133
-                                            },
-                                            {
-                                                "product_id": 45108,
-                                                "vendor_id": 1133,
-                                                "serial_number": "5A4BDE81"
                                             }
                                         ]
                                     }
@@ -1865,16 +1855,11 @@
                                     },
                                     {
                                         "type": "device_if",
-                                        "description": "MX Master 3S",
+                                        "description": "MX Master 3S (Bolt)",
                                         "identifiers": [
                                             {
                                                 "product_id": 50504,
                                                 "vendor_id": 1133
-                                            },
-                                            {
-                                                "product_id": 45108,
-                                                "vendor_id": 1133,
-                                                "serial_number": "5A4BDE81"
                                             }
                                         ]
                                     }
@@ -1907,16 +1892,11 @@
                                     },
                                     {
                                         "type": "device_if",
-                                        "description": "MX Master 3S",
+                                        "description": "MX Master 3S (Bolt)",
                                         "identifiers": [
                                             {
                                                 "product_id": 50504,
                                                 "vendor_id": 1133
-                                            },
-                                            {
-                                                "product_id": 45108,
-                                                "vendor_id": 1133,
-                                                "serial_number": "5A4BDE81"
                                             }
                                         ]
                                     }
@@ -2312,16 +2292,11 @@
                                 "conditions": [
                                     {
                                         "type": "device_if",
-                                        "description": "MX Master 3S",
+                                        "description": "MX Master 3S (Bolt)",
                                         "identifiers": [
                                             {
                                                 "product_id": 50504,
                                                 "vendor_id": 1133
-                                            },
-                                            {
-                                                "product_id": 45108,
-                                                "vendor_id": 1133,
-                                                "serial_number": "5A4BDE81"
                                             }
                                         ]
                                     }
@@ -2396,14 +2371,6 @@
                     },
                     "ignore": false,
                     "ignore_vendor_events": true
-                },
-                {
-                    "identifiers": {
-                        "is_pointing_device": true,
-                        "product_id": 45108,
-                        "vendor_id": 1133
-                    },
-                    "ignore": false
                 }
             ],
             "fn_function_keys": [
