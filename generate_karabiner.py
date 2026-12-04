@@ -447,6 +447,26 @@ def generate_alfred() -> list[Rule]:
     ]
 
 
+def generate_carrot_weather() -> list[Rule]:
+    return [
+        Rule(
+            description="[CARROT Weather] use Cmd-W to hide instead of close",
+            manipulators=[
+                Manipulator(
+                    conditions=[
+                        Condition(
+                            _type="frontmost_application_if",
+                            bundle_identifiers=[r"^com\.grailr\.CARROTweather$"],
+                        )
+                    ],
+                    _from=FromKey(key_code="w", modifiers=Modifiers(mandatory=["command"])),
+                    to=[ToKey(key_code="h", modifiers=["left_command"])],
+                )
+            ],
+        )
+    ]
+
+
 
 def generate_firefox() -> list[Rule]:
     cond = Condition(
@@ -807,6 +827,7 @@ def generate_rules() -> list[Rule]:
         + generate_firefox()
         + generate_kitty()
         + generate_alfred()
+        + generate_carrot_weather()
         + generate_discord()
         + generate_slack()
         + generate_spotify()
