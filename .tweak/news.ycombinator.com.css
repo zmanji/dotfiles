@@ -11,7 +11,7 @@ body > center > table, input, textarea {
     background-color: #222 !important;
 }
 
-#hnmain { max-width: 80rem !important; }
+#hnmain { max-width: 90rem !important; }
 
 body > center > table > tbody > tr:first-child > td {
     background-color: #ff6600 !important;
