@@ -3,10 +3,6 @@
  * and then amended.
  */
 
-html {
-    zoom: 1.33;
-}
-
 body {
     background-color: #262626 !important;
 }
@@ -14,6 +10,8 @@ body {
 body > center > table, input, textarea {
     background-color: #222 !important;
 }
+
+#hnmain { max-width: 80rem !important; }
 
 body > center > table > tbody > tr:first-child > td {
     background-color: #ff6600 !important;
@@ -30,6 +28,10 @@ a[href="http://www.ycombinator.com/apply/"], a[href="https://www.ycombinator.com
     color: #aaa !important;
 }
 
+.subtext, .subtext td, .subtext a, .default .comhead, .default .comhead a {
+    color: #999 !important;
+}
+
 /* search box and comment box */
 input, textarea {
     border: 1px solid #828282 !important;
@@ -40,3 +42,20 @@ body, td, .default, .admin, .admin td, .title, .subtext, .subtext td, .yclinks, 
 {
   font-family: -apple-system, BlinkMacSystemFont !important;
 }
+
+/* Larger text. */
+body, td, .default, .title, .pagetop, input, textarea { font-size: 13pt !important; }
+.admin, .admin td { font-size: 11pt !important; }
+.subtext, .subtext td { font-size: 9pt !important; }
+.yclinks, .comhead { font-size: 11pt !important; }
+.comment { font-size: 12pt !important; }
+font[size="1"], font[size="-2"] { font-size: 13px !important; }
+.pagetop { line-height: 16px !important; }
+.titleline, .commtext { line-height: 1.5 !important; }
+
+/* HN sets these heights inline. */
+#hnmain td[style*="line-height:12pt"] { line-height: 16pt !important; }
+#hnmain tr[style="height:5px"] { height: 7px !important; }
+#hnmain tr[style="height:6px"] { height: 8px !important; }
+#hnmain tr[style="height:10px"] { height: 13px !important; }
+#hnmain tr[style="height:15px"] { height: 20px !important; }
