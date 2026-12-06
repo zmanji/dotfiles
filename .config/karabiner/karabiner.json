@@ -355,6 +355,106 @@
                         ]
                     },
                     {
+                        "description": "[app switcher] [Internal Keyboard] cmd+alt space opens the zm switcher",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Internal Keyboard",
+                                        "identifiers": [
+                                            {
+                                                "is_built_in_keyboard": true
+                                            },
+                                            {
+                                                "product_id": 628,
+                                                "vendor_id": 1452
+                                            },
+                                            {
+                                                "product_id": 832,
+                                                "vendor_id": 1452
+                                            },
+                                            {
+                                                "product_id": 627,
+                                                "vendor_id": 1452
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "switcher"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "[window management] [Internal Keyboard] cmd+alt w opens zm window mode",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Internal Keyboard",
+                                        "identifiers": [
+                                            {
+                                                "is_built_in_keyboard": true
+                                            },
+                                            {
+                                                "product_id": 628,
+                                                "vendor_id": 1452
+                                            },
+                                            {
+                                                "product_id": 832,
+                                                "vendor_id": 1452
+                                            },
+                                            {
+                                                "product_id": 627,
+                                                "vendor_id": 1452
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "w",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "window_mode"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "[window management] [Redox] hyper h is move window left",
                         "manipulators": [
                             {
@@ -561,6 +661,88 @@
                                                 "command": "move_window",
                                                 "to": "full",
                                                 "key": "f"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "[app switcher] [Redox] hyper space opens the zm switcher",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Redox",
+                                        "identifiers": [
+                                            {
+                                                "product_id": 0,
+                                                "vendor_id": 65261
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "shift",
+                                            "option",
+                                            "control"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "switcher"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "[window management] [Redox] hyper w opens zm window mode",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Redox",
+                                        "identifiers": [
+                                            {
+                                                "product_id": 0,
+                                                "vendor_id": 65261
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "w",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "shift",
+                                            "option",
+                                            "control"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "window_mode"
                                             }
                                         }
                                     }
@@ -785,6 +967,88 @@
                         ]
                     },
                     {
+                        "description": "[app switcher] [Equals 60] hyper space opens the zm switcher",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Equals 60",
+                                        "identifiers": [
+                                            {
+                                                "product_id": 30344,
+                                                "vendor_id": 17011
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "shift",
+                                            "option",
+                                            "control"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "switcher"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "[window management] [Equals 60] hyper w opens zm window mode",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Equals 60",
+                                        "identifiers": [
+                                            {
+                                                "product_id": 30344,
+                                                "vendor_id": 17011
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "w",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "shift",
+                                            "option",
+                                            "control"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "window_mode"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "[window management] [Imprint] hyper h is move window left",
                         "manipulators": [
                             {
@@ -991,6 +1255,88 @@
                                                 "command": "move_window",
                                                 "to": "full",
                                                 "key": "f"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "[app switcher] [Imprint] hyper space opens the zm switcher",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Imprint",
+                                        "identifiers": [
+                                            {
+                                                "product_id": 0,
+                                                "vendor_id": 17241
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "shift",
+                                            "option",
+                                            "control"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "switcher"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "[window management] [Imprint] hyper w opens zm window mode",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "description": "Imprint",
+                                        "identifiers": [
+                                            {
+                                                "product_id": 0,
+                                                "vendor_id": 17241
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "w",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command",
+                                            "shift",
+                                            "option",
+                                            "control"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "window_mode"
                                             }
                                         }
                                     }

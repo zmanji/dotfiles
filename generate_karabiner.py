@@ -740,6 +740,26 @@ def generate_window_external(name: str, condition: Condition) -> list[Rule]:
                 )
             ],
         ),
+        Rule(
+            description=f"[app switcher] [{name}] hyper space opens the zm switcher",
+            manipulators=[
+                Manipulator(
+                    conditions=[condition],
+                    _from=FromKey(key_code="spacebar", modifiers=hyper),
+                    to=[zm_command("switcher")],
+                )
+            ],
+        ),
+        Rule(
+            description=f"[window management] [{name}] hyper w opens zm window mode",
+            manipulators=[
+                Manipulator(
+                    conditions=[condition],
+                    _from=FromKey(key_code="w", modifiers=hyper),
+                    to=[zm_command("window_mode")],
+                )
+            ],
+        ),
     ]
 
 
@@ -795,6 +815,27 @@ def generate_window_internal() -> list[Rule]:
                     conditions=[internal_kb_cond],
                     _from=FromKey(key_code="f", modifiers=internal_kb),
                     to=[move_window("full", "f")],
+                )
+            ],
+        ),
+        Rule(
+            description="[app switcher] [Internal Keyboard] cmd+alt space opens the zm switcher",
+            manipulators=[
+                Manipulator(
+                    conditions=[internal_kb_cond],
+                    _from=FromKey(key_code="spacebar", modifiers=internal_kb),
+                    to=[zm_command("switcher")],
+                )
+            ],
+        ),
+        # Takes cmd+alt w (Close All in Finder and Preview) from apps on the laptop keyboard.
+        Rule(
+            description="[window management] [Internal Keyboard] cmd+alt w opens zm window mode",
+            manipulators=[
+                Manipulator(
+                    conditions=[internal_kb_cond],
+                    _from=FromKey(key_code="w", modifiers=internal_kb),
+                    to=[zm_command("window_mode")],
                 )
             ],
         ),
