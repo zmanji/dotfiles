@@ -97,3 +97,9 @@ devices = [
 [spotify]
 
 [weather]
+
+[focus]
+# Blurs and lightly dims every window except the one you're using, on external displays.
+# Apps listed together in a group stay sharp together, e.g.
+# groups = [["net.kovidgoyal.kitty", "org.mozilla.firefox"]]
+groups = []
