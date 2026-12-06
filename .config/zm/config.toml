@@ -98,6 +98,20 @@ devices = [
 
 [weather]
 
+[switcher]
+# Hyper+Space (⌘⌥Space on the laptop) in Karabiner, then a key below brings that app forward
+# (opening it if needed). The key of the app already in front goes to its next window.
+# Wait 300 ms to see the list; Escape cancels.
+
+[switcher.apps]
+f = "org.mozilla.firefox"
+k = "net.kovidgoyal.kitty"
+s = "com.spotify.client"
+m = "com.apple.MobileSMS"
+c = "com.zmanji.zmgpt"
+r = "com.zmanji.zreader"
+w = "com.grailr.CARROTweather"
+
 [focus]
 # Blurs and lightly dims every window except the one you're using, on external displays.
 # Apps listed together in a group stay sharp together, e.g.
