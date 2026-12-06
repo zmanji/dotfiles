@@ -106,7 +106,8 @@ devices = [
 [switcher.apps]
 f = "org.mozilla.firefox"
 k = "net.kovidgoyal.kitty"
-s = "com.spotify.client"
+sp = "com.spotify.client"
+st = "com.markmcguill.strongbox.pro"
 m = "com.apple.MobileSMS"
 c = "com.zmanji.zmgpt"
 r = "com.zmanji.zreader"
