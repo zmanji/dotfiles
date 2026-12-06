@@ -7,7 +7,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "[app switcher] [Imprint] F20 (Space+Enter combo) opens the zm switcher",
+                        "description": "[app switcher] [Imprint] F20 (left L1 tap) opens the zm switcher",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -40,52 +40,8 @@
                         ]
                     },
                     {
-                        "description": "[app switcher] [Internal Keyboard] left cmd + right cmd opens the zm switcher",
+                        "description": "[app switcher] [Internal Keyboard] left cmd tapped alone opens the zm switcher",
                         "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "description": "Internal Keyboard",
-                                        "identifiers": [
-                                            {
-                                                "is_built_in_keyboard": true
-                                            },
-                                            {
-                                                "product_id": 628,
-                                                "vendor_id": 1452
-                                            },
-                                            {
-                                                "product_id": 832,
-                                                "vendor_id": 1452
-                                            },
-                                            {
-                                                "product_id": 627,
-                                                "vendor_id": 1452
-                                            }
-                                        ]
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "right_command",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "left_command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "send_user_command": {
-                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
-                                            "payload": {
-                                                "command": "switcher"
-                                            }
-                                        }
-                                    }
-                                ],
-                                "type": "basic"
-                            },
                             {
                                 "conditions": [
                                     {
@@ -113,12 +69,18 @@
                                 "from": {
                                     "key_code": "left_command",
                                     "modifiers": {
-                                        "mandatory": [
-                                            "right_command"
+                                        "mandatory": [],
+                                        "optional": [
+                                            "any"
                                         ]
                                     }
                                 },
                                 "to": [
+                                    {
+                                        "key_code": "left_command"
+                                    }
+                                ],
+                                "to_if_alone": [
                                     {
                                         "send_user_command": {
                                             "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",

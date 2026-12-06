@@ -102,7 +102,7 @@ devices = [
 [switcher]
 # Hyper+Space (⌘⌥Space on the laptop) in Karabiner, then a key below brings that app forward
 # (opening it if needed). The key of the app already in front goes to its next window.
-# Also both thumbs: Space+Enter on the Imprint (F20), both ⌘ keys on the laptop.
+# Also a left thumb tap: the left L1 thumb key on the Imprint (F20), left ⌘ alone on the laptop.
 # The list shows at once; Escape cancels.
 
 [switcher.apps]

@@ -821,12 +821,12 @@ def generate_window_internal() -> list[Rule]:
     ]
 
 
-# Pinky-free switcher trigger: both thumbs. The Imprint sends F20 from a Vial
-# combo on its Space/cmd + Enter/cmd thumb keys
+# Pinky-free switcher trigger: a left thumb tap. The Imprint sends F20 from its
+# left L1 thumb key (Vial LT(1, KC_F20): tap F20, hold layer 1)
 def generate_leader() -> list[Rule]:
     return [
         Rule(
-            description="[app switcher] [Imprint] F20 (Space+Enter combo) opens the zm switcher",
+            description="[app switcher] [Imprint] F20 (left L1 tap) opens the zm switcher",
             manipulators=[
                 Manipulator(
                     conditions=[imprint_kb_cond],
@@ -836,17 +836,13 @@ def generate_leader() -> list[Rule]:
             ],
         ),
         Rule(
-            description="[app switcher] [Internal Keyboard] left cmd + right cmd opens the zm switcher",
+            description="[app switcher] [Internal Keyboard] left cmd tapped alone opens the zm switcher",
             manipulators=[
                 Manipulator(
                     conditions=[internal_kb_cond],
-                    _from=FromKey(key_code="right_command", modifiers=Modifiers(mandatory=["left_command"])),
-                    to=[zm_command("switcher")],
-                ),
-                Manipulator(
-                    conditions=[internal_kb_cond],
-                    _from=FromKey(key_code="left_command", modifiers=Modifiers(mandatory=["right_command"])),
-                    to=[zm_command("switcher")],
+                    _from=FromKey(key_code="left_command", modifiers=Modifiers(mandatory=[], optional=["any"])),
+                    to=[ToKey(key_code="left_command")],
+                    to_if_alone=[zm_command("switcher")],
                 ),
             ],
         ),
