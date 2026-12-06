@@ -701,8 +701,9 @@ def zm_command(command, **args):
     return ToKey(send_user_command={"endpoint": zm_socket, "payload": {"command": command, **args}})
 
 
-def move_window(to):
-    return zm_command("move_window", to=to)
+def move_window(to, key):
+    # key: the letter pressed, so zm's switcher can take it while it's open
+    return zm_command("move_window", to=to, key=key)
 
 
 # This used to live in hammerspoon, but there was too much flakyness when
@@ -716,7 +717,7 @@ def generate_window_external(name: str, condition: Condition) -> list[Rule]:
                 Manipulator(
                     conditions=[condition],
                     _from=FromKey(key_code="h", modifiers=hyper),
-                    to=[move_window("left")],
+                    to=[move_window("left", "h")],
                 )
             ],
         ),
@@ -726,7 +727,7 @@ def generate_window_external(name: str, condition: Condition) -> list[Rule]:
                 Manipulator(
                     conditions=[condition],
                     _from=FromKey(key_code="l", modifiers=hyper),
-                    to=[move_window("right")],
+                    to=[move_window("right", "l")],
                 )
             ],
         ),
@@ -736,7 +737,7 @@ def generate_window_external(name: str, condition: Condition) -> list[Rule]:
                 Manipulator(
                     conditions=[condition],
                     _from=FromKey(key_code="k", modifiers=hyper),
-                    to=[move_window("top")],
+                    to=[move_window("top", "k")],
                 )
             ],
         ),
@@ -746,7 +747,7 @@ def generate_window_external(name: str, condition: Condition) -> list[Rule]:
                 Manipulator(
                     conditions=[condition],
                     _from=FromKey(key_code="j", modifiers=hyper),
-                    to=[move_window("bottom")],
+                    to=[move_window("bottom", "j")],
                 )
             ],
         ),
@@ -756,7 +757,17 @@ def generate_window_external(name: str, condition: Condition) -> list[Rule]:
                 Manipulator(
                     conditions=[condition],
                     _from=FromKey(key_code="f", modifiers=hyper),
-                    to=[move_window("full")],
+                    to=[move_window("full", "f")],
+                )
+            ],
+        ),
+        Rule(
+            description=f"[app switcher] [{name}] hyper space opens the zm switcher",
+            manipulators=[
+                Manipulator(
+                    conditions=[condition],
+                    _from=FromKey(key_code="spacebar", modifiers=hyper),
+                    to=[zm_command("switcher")],
                 )
             ],
         ),
@@ -774,7 +785,7 @@ def generate_window_internal() -> list[Rule]:
                 Manipulator(
                     conditions=[internal_kb_cond],
                     _from=FromKey(key_code="h", modifiers=internal_kb),
-                    to=[move_window("left")],
+                    to=[move_window("left", "h")],
                 )
             ],
         ),
@@ -784,7 +795,7 @@ def generate_window_internal() -> list[Rule]:
                 Manipulator(
                     conditions=[internal_kb_cond],
                     _from=FromKey(key_code="l", modifiers=internal_kb),
-                    to=[move_window("right")],
+                    to=[move_window("right", "l")],
                 )
             ],
         ),
@@ -794,7 +805,7 @@ def generate_window_internal() -> list[Rule]:
                 Manipulator(
                     conditions=[internal_kb_cond],
                     _from=FromKey(key_code="k", modifiers=internal_kb),
-                    to=[move_window("top")],
+                    to=[move_window("top", "k")],
                 )
             ],
         ),
@@ -804,7 +815,7 @@ def generate_window_internal() -> list[Rule]:
                 Manipulator(
                     conditions=[internal_kb_cond],
                     _from=FromKey(key_code="j", modifiers=internal_kb),
-                    to=[move_window("bottom")],
+                    to=[move_window("bottom", "j")],
                 )
             ],
         ),
@@ -814,7 +825,17 @@ def generate_window_internal() -> list[Rule]:
                 Manipulator(
                     conditions=[internal_kb_cond],
                     _from=FromKey(key_code="f", modifiers=internal_kb),
-                    to=[move_window("full")],
+                    to=[move_window("full", "f")],
+                )
+            ],
+        ),
+        Rule(
+            description="[app switcher] [Internal Keyboard] cmd+alt space opens the zm switcher",
+            manipulators=[
+                Manipulator(
+                    conditions=[internal_kb_cond],
+                    _from=FromKey(key_code="spacebar", modifiers=internal_kb),
+                    to=[zm_command("switcher")],
                 )
             ],
         ),
