@@ -453,7 +453,7 @@ def generate_alfred() -> list[Rule]:
 def generate_carrot_weather() -> list[Rule]:
     return [
         Rule(
-            description="[CARROT Weather] use Cmd-W to hide instead of close",
+            description="[CARROT Weather] Cmd-W presses the close button (Cmd-W quits it)",
             manipulators=[
                 Manipulator(
                     conditions=[
@@ -463,7 +463,7 @@ def generate_carrot_weather() -> list[Rule]:
                         )
                     ],
                     _from=FromKey(key_code="w", modifiers=Modifiers(mandatory=["command"])),
-                    to=[ToKey(key_code="h", modifiers=["left_command"])],
+                    to=[zm_command("close_window", app="com.grailr.CARROTweather")],
                 )
             ],
         )

@@ -1683,7 +1683,7 @@
                         ]
                     },
                     {
-                        "description": "[CARROT Weather] use Cmd-W to hide instead of close",
+                        "description": "[CARROT Weather] Cmd-W presses the close button (Cmd-W quits it)",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -1704,10 +1704,13 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "h",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "close_window",
+                                                "app": "com.grailr.CARROTweather"
+                                            }
+                                        }
                                     }
                                 ],
                                 "type": "basic"
