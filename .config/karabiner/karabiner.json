@@ -1683,41 +1683,6 @@
                         ]
                     },
                     {
-                        "description": "[CARROT Weather] Cmd-W presses the close button (Cmd-W quits it)",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "type": "frontmost_application_if",
-                                        "bundle_identifiers": [
-                                            "^com\\.grailr\\.CARROTweather$"
-                                        ]
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "w",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "send_user_command": {
-                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
-                                            "payload": {
-                                                "command": "close_window",
-                                                "app": "com.grailr.CARROTweather"
-                                            }
-                                        }
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "[Discord] use C-j for prev convo",
                         "manipulators": [
                             {
