@@ -46,7 +46,7 @@ body, td, .default, .admin, .admin td, .title, .subtext, .subtext td, .yclinks, 
 /* Larger text. */
 body, td, .default, .title, .pagetop, input, textarea { font-size: 13pt !important; }
 .admin, .admin td { font-size: 11pt !important; }
-.subtext, .subtext td { font-size: 9pt !important; }
+.subtext, .subtext td { font-size: 11pt !important; }
 .yclinks, .comhead { font-size: 11pt !important; }
 .comment { font-size: 12pt !important; }
 font[size="1"], font[size="-2"] { font-size: 13px !important; }
