@@ -821,9 +821,42 @@ def generate_window_internal() -> list[Rule]:
     ]
 
 
+# Pinky-free switcher trigger: both thumbs. The Imprint sends F20 from a Vial
+# combo on its Space/cmd + Enter/cmd thumb keys
+def generate_leader() -> list[Rule]:
+    return [
+        Rule(
+            description="[app switcher] [Imprint] F20 (Space+Enter combo) opens the zm switcher",
+            manipulators=[
+                Manipulator(
+                    conditions=[imprint_kb_cond],
+                    _from=FromKey(key_code="f20"),
+                    to=[zm_command("switcher")],
+                )
+            ],
+        ),
+        Rule(
+            description="[app switcher] [Internal Keyboard] left cmd + right cmd opens the zm switcher",
+            manipulators=[
+                Manipulator(
+                    conditions=[internal_kb_cond],
+                    _from=FromKey(key_code="right_command", modifiers=Modifiers(mandatory=["left_command"])),
+                    to=[zm_command("switcher")],
+                ),
+                Manipulator(
+                    conditions=[internal_kb_cond],
+                    _from=FromKey(key_code="left_command", modifiers=Modifiers(mandatory=["right_command"])),
+                    to=[zm_command("switcher")],
+                ),
+            ],
+        ),
+    ]
+
+
 def generate_rules() -> list[Rule]:
     return (
-        generate_window_internal()
+        generate_leader()
+        + generate_window_internal()
         + generate_window_external("Redox", redox_kb_cond)
         + generate_window_external("Equals 60", equals60_kb_cond)
         + generate_window_external("Imprint", imprint_kb_cond)

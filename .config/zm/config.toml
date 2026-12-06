@@ -102,7 +102,8 @@ devices = [
 [switcher]
 # Hyper+Space (⌘⌥Space on the laptop) in Karabiner, then a key below brings that app forward
 # (opening it if needed). The key of the app already in front goes to its next window.
-# Wait 300 ms to see the list; Escape cancels.
+# Also both thumbs: Space+Enter on the Imprint (F20), both ⌘ keys on the laptop.
+# The list shows at once; Escape cancels.
 
 [switcher.apps]
 f = "org.mozilla.firefox"
