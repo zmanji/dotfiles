@@ -740,16 +740,6 @@ def generate_window_external(name: str, condition: Condition) -> list[Rule]:
                 )
             ],
         ),
-        Rule(
-            description=f"[app switcher] [{name}] hyper space opens the zm switcher",
-            manipulators=[
-                Manipulator(
-                    conditions=[condition],
-                    _from=FromKey(key_code="spacebar", modifiers=hyper),
-                    to=[zm_command("switcher")],
-                )
-            ],
-        ),
     ]
 
 
@@ -805,16 +795,6 @@ def generate_window_internal() -> list[Rule]:
                     conditions=[internal_kb_cond],
                     _from=FromKey(key_code="f", modifiers=internal_kb),
                     to=[move_window("full", "f")],
-                )
-            ],
-        ),
-        Rule(
-            description="[app switcher] [Internal Keyboard] cmd+alt space opens the zm switcher",
-            manipulators=[
-                Manipulator(
-                    conditions=[internal_kb_cond],
-                    _from=FromKey(key_code="spacebar", modifiers=internal_kb),
-                    to=[zm_command("switcher")],
                 )
             ],
         ),
