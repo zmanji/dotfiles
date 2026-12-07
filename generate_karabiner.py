@@ -151,13 +151,13 @@ def generate_cmd_window_switch() -> list[Rule]:
         # No Cmd-Tab or Cmd-` rules: zm's [window_switcher] takes Cmd-Tab, Cmd-` and their
         # Shift forms itself. (A send_user_command rule would lift Cmd while Tab is held.)
         Rule(
-            description="Use logitech mouse gesture button for Alt-Tab",
+            description="Use logitech mouse gesture button for zm's window switcher",
             manipulators=[
                 Manipulator(
                     conditions=[mx_master],
                     _from=mouse_side,
                     to=[
-                        ToKey(shell_command="/Applications/AltTab.app/Contents/MacOS/AltTab --show=0")
+                        zm_command("window_switcher", sticky=True)
                     ],
                 )
             ],

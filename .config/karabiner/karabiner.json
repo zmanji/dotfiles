@@ -2654,7 +2654,7 @@
                         ]
                     },
                     {
-                        "description": "Use logitech mouse gesture button for Alt-Tab",
+                        "description": "Use logitech mouse gesture button for zm's window switcher",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -2674,7 +2674,13 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "/Applications/AltTab.app/Contents/MacOS/AltTab --show=0"
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "window_switcher",
+                                                "sticky": true
+                                            }
+                                        }
                                     }
                                 ],
                                 "type": "basic"
