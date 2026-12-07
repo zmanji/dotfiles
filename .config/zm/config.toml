@@ -16,6 +16,7 @@ apps = [
   "com.zmanji.zreader",                  # zreader (RSS reader)
   "com.zmanji.zstocks",                  # zstocks
   "com.mitchellh.ghostty",               # Ghostty
+  "com.apple.Maps",                      # Apple Maps
 ]
 
 [quit_on_close]
