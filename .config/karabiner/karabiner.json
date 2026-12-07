@@ -95,6 +95,35 @@
                         ]
                     },
                     {
+                        "description": "[click mode] control space opens zm's click mode",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
+                                            "payload": {
+                                                "command": "click_mode"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "[window management] [Internal Keyboard] cmd+alt h is move window left",
                         "manipulators": [
                             {

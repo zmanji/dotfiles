@@ -851,9 +851,27 @@ def generate_leader() -> list[Rule]:
     ]
 
 
+# zm's click mode (replaced Homerow, 2026-12-07): labels on what can be clicked in the
+# front window and the menu bar. Every keyboard; control+space with nothing else held
+# (hyper+space stays the switcher), caps_lock as control included.
+def generate_click_mode() -> list[Rule]:
+    return [
+        Rule(
+            description="[click mode] control space opens zm's click mode",
+            manipulators=[
+                Manipulator(
+                    _from=FromKey(key_code="spacebar", modifiers=Modifiers(mandatory=["control"], optional=["caps_lock"])),
+                    to=[zm_command("click_mode")],
+                )
+            ],
+        ),
+    ]
+
+
 def generate_rules() -> list[Rule]:
     return (
         generate_leader()
+        + generate_click_mode()
         + generate_window_internal()
         + generate_window_external("Redox", redox_kb_cond)
         + generate_window_external("Equals 60", equals60_kb_cond)
