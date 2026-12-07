@@ -2654,33 +2654,6 @@
                         ]
                     },
                     {
-                        "description": "Rebind Cmd-Tab to Cmd-F19 for Alt-Tab",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "tab",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command"
-                                        ],
-                                        "optional": [
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "f19",
-                                        "modifiers": [
-                                            "left_command"
-                                        ]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "Rebind Cmd-` to Cmd-F18 for Alt-Tab",
                         "manipulators": [
                             {

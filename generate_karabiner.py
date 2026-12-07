@@ -149,15 +149,8 @@ mouse_side = PointingButton(pointing_button="button6")
 def generate_cmd_window_switch() -> list[Rule]:
     cmd_shift_mods = Modifiers(mandatory=["command"], optional=["shift"])
     return [
-        Rule(
-            description="Rebind Cmd-Tab to Cmd-F19 for Alt-Tab",
-            manipulators=[
-                Manipulator(
-                    _from=FromKey(key_code="tab", modifiers=cmd_shift_mods),
-                    to=[ToKey(key_code="f19", modifiers=["left_command"])],
-                )
-            ],
-        ),
+        # No Cmd-Tab rule: zm's [window_switcher] takes Cmd-Tab and Cmd-Shift-Tab itself.
+        # (A send_user_command rule would lift Cmd while Tab is held.)
         Rule(
             description="Rebind Cmd-` to Cmd-F18 for Alt-Tab",
             manipulators=[

@@ -119,3 +119,7 @@ w = "com.grailr.CARROTweather"
 # Apps listed together in a group stay sharp together, e.g.
 # groups = [["net.kovidgoyal.kitty", "org.mozilla.firefox"]]
 groups = []
+
+[window_switcher]
+# ⌘Tab / ⌘⇧Tab: a list of windows, most recently used first; let go of ⌘ to switch.
+# zm takes ⌘Tab from macOS while this section is here (AltTab keeps ⌘` and the mouse button).
