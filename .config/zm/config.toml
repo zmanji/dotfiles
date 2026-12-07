@@ -124,3 +124,7 @@ groups = []
 [window_switcher]
 # ⌘Tab / ⌘⇧Tab: a list of windows, most recently used first; let go of ⌘ to switch.
 # zm takes ⌘Tab from macOS while this section is here (AltTab keeps ⌘` and the mouse button).
+
+[click]
+# Click mode (being tried out): labels on what can be clicked in the front window and the
+# menu bar; type one to click it, ⇧ on its last letter to right-click. See docs/config.md.
