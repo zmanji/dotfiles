@@ -147,21 +147,9 @@ mouse_side = PointingButton(pointing_button="button6")
 
 
 def generate_cmd_window_switch() -> list[Rule]:
-    cmd_shift_mods = Modifiers(mandatory=["command"], optional=["shift"])
     return [
-        # No Cmd-Tab rule: zm's [window_switcher] takes Cmd-Tab and Cmd-Shift-Tab itself.
-        # (A send_user_command rule would lift Cmd while Tab is held.)
-        Rule(
-            description="Rebind Cmd-` to Cmd-F18 for Alt-Tab",
-            manipulators=[
-                Manipulator(
-                    _from=FromKey(
-                        key_code="grave_accent_and_tilde", modifiers=cmd_shift_mods
-                    ),
-                    to=[ToKey(key_code="f18", modifiers=["left_command"])],
-                )
-            ],
-        ),
+        # No Cmd-Tab or Cmd-` rules: zm's [window_switcher] takes Cmd-Tab, Cmd-` and their
+        # Shift forms itself. (A send_user_command rule would lift Cmd while Tab is held.)
         Rule(
             description="Use logitech mouse gesture button for Alt-Tab",
             manipulators=[
