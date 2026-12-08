@@ -480,162 +480,26 @@ def generate_firefox() -> list[Rule]:
 
 
 def generate_kitty() -> list[Rule]:
+    # Nav mode lives in kitty.conf as a kitty keyboard mode; only the mouse buttons are here.
     cond = Condition(
         _type="frontmost_application_if",
         bundle_identifiers=["^net\.kovidgoyal\.kitty$"],
     )
 
-    nav_mode = Condition(
-        _type="variable_if",
-        name="kitty_nav_mode",
-        value=1,
-    )
-
-    not_nav_mode = Condition(
-        _type="variable_if",
-        name="kitty_nav_mode",
-        value=0,
-    )
-
-    def kitty_command(cmd):
-        kitty_command_prefix = (
-            "/opt/homebrew/bin/kitty @ --to=unix:/Users/zmanji/.run/kitty.socket "
+    def kitty_action(action):
+        return ToKey(
+            shell_command="/opt/homebrew/bin/kitty @ --to=unix:/Users/zmanji/.run/kitty.socket action "
+            + action
         )
-        return ToKey(shell_command=kitty_command_prefix + cmd)
 
     return [
-        Rule(
-            description="[kitty] use Cmd-w for nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, not_nav_mode],
-                    _from=FromKey(
-                        key_code="w", modifiers=Modifiers(mandatory=["command"])
-                    ),
-                    to=[
-                        ToKey(set_variable=SetVariable(name="kitty_nav_mode", value=1)),
-                        kitty_command("set-colors -a 'background=#5b6268'"),
-                    ],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] [Internal Keybord] use caps lock to escape nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode, internal_kb_cond],
-                    _from=FromKey(key_code="caps_lock"),
-                    to=[
-                        ToKey(set_variable=SetVariable(name="kitty_nav_mode", value=0)),
-                        kitty_command("set-colors -a --reset"),
-                    ],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] esc to escape nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(key_code="escape"),
-                    to=[
-                        ToKey(set_variable=SetVariable(name="kitty_nav_mode", value=0)),
-                        kitty_command("set-colors -a --reset"),
-                    ],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] h is left in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(key_code="h"),
-                    to=[kitty_command("kitten neighbor.py left")],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] l is right in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(key_code="l"),
-                    to=[kitty_command("kitten neighbor.py right")],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] j is down in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(key_code="j"),
-                    to=[kitty_command("kitten neighbor.py bottom")],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] k is up in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(key_code="k"),
-                    to=[kitty_command("kitten neighbor.py top")],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] q is close window in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(key_code="q"),
-                    to=[kitty_command("close-window")],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] K is next tab in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(
-                        key_code="k", modifiers=Modifiers(mandatory=["shift"])
-                    ),
-                    to=[kitty_command("kitten tab.py next")],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] J is previous tab in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(
-                        key_code="j", modifiers=Modifiers(mandatory=["shift"])
-                    ),
-                    to=[kitty_command("kitten tab.py previous")],
-                )
-            ],
-        ),
-        Rule(
-            description="[kitty] v is new split in nav mode",
-            manipulators=[
-                Manipulator(
-                    conditions=[cond, nav_mode],
-                    _from=FromKey(key_code="v"),
-                    to=[kitty_command("new-window")],
-                )
-            ],
-        ),
         Rule(
             description="[kitty] use logitech mouse forward is next tab",
             manipulators=[
                 Manipulator(
                     conditions=[cond, mx_master],
                     _from=mouse_forward,
-                    to=[kitty_command("kitten tab.py next")],
+                    to=[kitty_action("next_tab")],
                 )
             ],
         ),
@@ -645,7 +509,7 @@ def generate_kitty() -> list[Rule]:
                 Manipulator(
                     conditions=[cond, mx_master],
                     _from=mouse_back,
-                    to=[kitty_command("kitten tab.py previous")],
+                    to=[kitty_action("previous_tab")],
                 )
             ],
         ),
