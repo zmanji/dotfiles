@@ -62,6 +62,7 @@ class Manipulator:
     _from: Optional[FromKey|PointingButton] = None
     to: Optional[list[ToKey]] = None
     to_if_alone: Optional[list[ToKey]] = None
+    parameters: Optional[dict] = None
     _type: str = "basic"
 
 
@@ -709,6 +710,9 @@ def generate_leader() -> list[Rule]:
                     _from=FromKey(key_code="left_command", modifiers=Modifiers(mandatory=[], optional=["any"])),
                     to=[ToKey(key_code="left_command")],
                     to_if_alone=[zm_command("switcher")],
+                    # Only a quick tap counts: holding left cmd longer (e.g. getting ready
+                    # for cmd-tab, then letting go) opens nothing. Karabiner's default is 1000 ms.
+                    parameters={"basic.to_if_alone_timeout_milliseconds": 250},
                 ),
             ],
         ),
