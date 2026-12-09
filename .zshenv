@@ -9,9 +9,8 @@ if command -v /opt/homebrew/bin/brew >/dev/null 2>&1; then
   export PATH="$(/opt/homebrew/bin/brew --prefix)/sbin:${PATH}"
 fi
 
-export VISUAL='emacsclient -a ""'
+export VISUAL=vim
 export EDITOR=$VISUAL
-export ALTERNATE_EDITOR=""
 
 
 export CLICOLOR=1

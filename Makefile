@@ -4,7 +4,7 @@ SHELL := /bin/bash
 
 .PHONY: all
 
-all: submodules shells dns osx git neovim vim emacs emacs-bin hunspell bin karabiner kitty atuin zm tmux idea tweak startpage ripgrep dicts pandoc
+all: submodules shells dns osx git neovim vim emacs hunspell bin karabiner kitty atuin zm tmux idea tweak startpage ripgrep dicts pandoc
 
 .PHONY: tmux
 tmux: .tmux.conf
@@ -166,7 +166,7 @@ idea: .ideavimrc
 	$(foreach df, $^, ln -s $(CURDIR)/$(df) ~; )
 
 .PHONY: bin
-bin: emacs-bin personal-bin
+bin: personal-bin
 
 # Sub targets for bin
 .PHONY: personal-bin
@@ -177,16 +177,8 @@ personal-bin: bin/git-fb bin/startpage.py bin/term-yank bin/term-paste
 	@echo Installing $^; \
 	$(foreach df, $^, ln -s $(CURDIR)/$(df) ~/$(df); )
 
-.PHONY: emacs-bin
-emacs-bin: bin/README.emacs bin/ec bin/et
-	$(shell mkdir -p ~/bin)
-	@echo removing $^; \
-	$(foreach df, $^, rm -rf ~/$(df))
-	@echo Installing $^; \
-	$(foreach df, $^, ln -s $(CURDIR)/$(df) ~/$(df); )
-
 .PHONY: launchd
-launchd: launchd/zmanji.emacs.plist launchd/zmanji.startpage.plist launchd/zmanji.pbcopy.plist launchd/zmanji.pbpaste.plist
+launchd: launchd/zmanji.startpage.plist launchd/zmanji.pbcopy.plist launchd/zmanji.pbpaste.plist
 	mkdir -p ~/Library/LaunchAgents/
 	@echo removing $^; \
 	$(foreach df, $^, rm -rf ~/Library/LaunchAgents/$$(basename $(df)));

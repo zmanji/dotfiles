@@ -6,7 +6,7 @@ sanitize tridactyllocal tridactylsync
 " served from startpage plist
 set newtab http://newtab.test
 
-set editorcmd /usr/local/bin/emacsclient -c -a ""
+set editorcmd /opt/homebrew/bin/mvim -f
 
 colorscheme dark
 
