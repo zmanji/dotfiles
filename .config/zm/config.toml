@@ -91,10 +91,17 @@ enabled = true
 # Information > Bluetooth; zm shows macOS's name for it): each bud and the case against
 # thresholds; no thresholds, no banners. The MX Master 3S by serial (on its label; on the
 # Bolt receiver or Bluetooth). `refresh` (seconds, default 60).
+# `reveal`: Thaw shows the battery item while a part is at or below it and not charging.
 devices = [
-  { kind = "airpods", address = "34:0E:22:8C:38:CC", thresholds = [20, 10, 5] },
-  { kind = "logitech", serial = "2403AP0AT488", thresholds = [20, 10, 5] },   # MX Master 3S
+  { kind = "airpods", address = "34:0E:22:8C:38:CC", thresholds = [20, 10, 5], reveal = 30 },
+  { kind = "logitech", serial = "2403AP0AT488", thresholds = [20, 10, 5], reveal = 25 },   # MX Master 3S
+  { kind = "iphone", reveal = 20 },   # every iPhone zm finds
+  { kind = "watch", reveal = 0 },     # every Watch: never
 ]
+
+[reveal]
+# Thaw shows these apps' items while busy: Tailscale while connected.
+apps = ["tailscale"]
 
 [spotify]
 
