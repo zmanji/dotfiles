@@ -52,6 +52,11 @@ volume_on_connect = [
   { uid = "34-0E-22-8C-38-CC:output", volume = 40 },      # zpods (AirPods)
   { uid = "BuiltInHeadphoneOutputDevice", volume = 40 },  # the headphone jack
 ]
+# When the Mac wakes from sleep with one of these as the output, zm lowers it to this
+# volume if it's louder (banner). Never raises or unmutes. Paused with the rest of [audio].
+volume_max_on_wake = [
+  { uid = "BuiltInSpeakerDevice", volume = 70 },          # MacBook Pro Speakers
+]
 
 [dns]
 # zm keeps these services' DNS on `servers` and puts it back if anything changes it (menu bar
