@@ -17,6 +17,7 @@ apps = [
   "com.zmanji.zstocks",                  # zstocks
   "com.mitchellh.ghostty",               # Ghostty
   "com.apple.Maps",                      # Apple Maps
+  "com.apple.iCal",                      # Calendar
 ]
 
 [quit_on_close]
