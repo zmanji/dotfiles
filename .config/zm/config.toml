@@ -27,6 +27,7 @@ apps = [
   "net.sourceforge.skim-app.skim",       # Skim
   "com.interversehq.qView",              # qView
   "com.apple.Preview",                   # Preview
+  "com.apple.shortcuts",                 # Shortcuts
 ]
 
 [audio]
