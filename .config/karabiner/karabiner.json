@@ -7,6 +7,35 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "[launcher] cmd space opens zmlaunch",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "send_user_command": {
+                                            "endpoint": "/Users/zmanji/Library/Application Support/zmlaunch/karabiner.sock",
+                                            "payload": {
+                                                "command": "toggle"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "[app switcher] [Imprint] F20 (left L1 tap) opens the zm switcher",
                         "manipulators": [
                             {
