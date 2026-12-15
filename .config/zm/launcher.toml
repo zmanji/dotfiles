@@ -1,0 +1,33 @@
+# zmlaunch's config (see ~/code/zm/docs/zmlaunch.md). After editing: zmlaunch reload
+
+[launcher.aliases]
+sp = "Spotify"
+fi = "Firefox"
+ki = "kitty"
+vs = "Visual Studio Code"
+weather = "CARROT"
+
+[[quicklinks.link]]
+name = "Google Search"
+alias = "g"
+url = "https://www.google.com/search?q={query}"
+
+[[quicklinks.link]]
+name = "Wikipedia"
+alias = "w"
+url = "https://en.wikipedia.org/wiki/Special:Search?search={query}"
+
+[[quicklinks.link]]
+name = "Downloads"
+alias = "down"
+url = "~/Downloads"
+
+[quicklinks]
+fallbacks = ["Google Search", "Wikipedia"]
+
+[focus]
+left_out = ["Fitness"]
+
+[home.icons]
+# Hex Lights (Govee H606A); Red Veins, Red Embers and Warm Sun use it too
+"75E78A29-964C-5F87-8E4B-FFCB3EBCD38C" = "hex-wall"
