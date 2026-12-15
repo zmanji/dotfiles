@@ -736,9 +736,29 @@ def generate_click_mode() -> list[Rule]:
     ]
 
 
+# zmlaunch (replaced Raycast, 2026-12-15): cmd+space with nothing else held, every
+# keyboard. zmlaunch listens on its own socket, not zm's.
+zmlaunch_socket = os.path.expanduser("~/Library/Application Support/zmlaunch/karabiner.sock")
+
+
+def generate_launcher() -> list[Rule]:
+    return [
+        Rule(
+            description="[launcher] cmd space opens zmlaunch",
+            manipulators=[
+                Manipulator(
+                    _from=FromKey(key_code="spacebar", modifiers=Modifiers(mandatory=["command"], optional=["caps_lock"])),
+                    to=[ToKey(send_user_command={"endpoint": zmlaunch_socket, "payload": {"command": "toggle"}})],
+                )
+            ],
+        ),
+    ]
+
+
 def generate_rules() -> list[Rule]:
     return (
-        generate_leader()
+        generate_launcher()
+        + generate_leader()
         + generate_click_mode()
         + generate_window_internal()
         + generate_window_external("Redox", redox_kb_cond)
