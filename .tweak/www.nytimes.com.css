@@ -7,26 +7,29 @@
  * rather than per-element colours because NYT's class names are generated
  * (css-xxxx) and churn.
  *
- * Mimics Safari's Adaptive Dark Mode: invert(1) hue-rotate(180deg) inverts
- * lightness and keeps hue, so NYT's #121212 text becomes #ededed.
+ * invert(1) hue-rotate(180deg) inverts lightness and keeps hue. contrast()
+ * then brightness() remap the result linearly from [0, 1] to [0.094, 0.968],
+ * so every white surface (page, header, cards, whatever sets its own
+ * background) lands on the same #181818 near-black, and NYT's #121212 text
+ * becomes #e8e8e8. Those match Dark Reader's default dark theme (#181a1b
+ * background, #e8e6e3 text), minus its slight tint. Doing this in the
+ * filter rather than with background-color keeps it uniform: a painted
+ * background only reaches elements that don't set their own, and those
+ * would invert to pure black.
  */
 html:has(article#story) {
-  filter: invert(1) hue-rotate(180deg) !important;
+  --dm-contrast: 0.824;
+  --dm-brightness: 1.066;
+  filter: invert(1) hue-rotate(180deg) contrast(var(--dm-contrast)) brightness(var(--dm-brightness)) !important;
+  background-color: #fff !important;
 }
 
-/* The filter turns #ccc into #333, the grey WebKit's dark-mode matrix gives
- * white pages (instead of the filter's pure black).
- */
-html:has(article#story),
-html:has(article#story) body {
-  background-color: #ccc !important;
-}
-
-/* The filter is its own inverse, so applying it again restores media.
- * SVG images are left out so they get recoloured, as Safari does.
+/* Undo the page filter (same steps reversed) so media keeps its real colours.
+ * The remap never clips, so it inverts exactly. SVG images are left out so
+ * they get recoloured, as Safari does.
  */
 html:has(article#story) :is(img:not([src*=".svg"]), video, canvas, iframe, svg image) {
-  filter: invert(1) hue-rotate(180deg) !important;
+  filter: brightness(calc(1 / var(--dm-brightness))) contrast(calc(1 / var(--dm-contrast))) hue-rotate(180deg) invert(1) !important;
 }
 
 /* Hide inline newsletter promotions, not the sidebar or footer. */
