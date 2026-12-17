@@ -3,17 +3,19 @@
 }
 
 /* Dark mode for article pages only: gated on NYT's article#story container
- * so the homepage, section fronts and games are left alone. Uses an invert
- * filter rather than per-element colours because NYT's class names are
- * generated (css-xxxx) and churn. Media is flipped back to look normal.
+ * so the homepage, section fronts and games are left alone. Uses a filter
+ * rather than per-element colours because NYT's class names are generated
+ * (css-xxxx) and churn.
  */
 html:has(article#story) {
-  filter: invert(1) hue-rotate(180deg) !important;
+  filter: invert(1) hue-rotate(180deg) contrast(0.86) !important;
   background-color: #fff !important;
 }
 
-html:has(article#story) :is(img, video, canvas, iframe, svg image) {
-  filter: invert(1) hue-rotate(180deg) !important;
+/* Do not invert media
+ */
+html:has(article#story) :is(img:not([src*=".svg"]), video, canvas, iframe, svg image) {
+  filter: contrast(1.1628) hue-rotate(180deg) invert(1) !important;
 }
 
 /* Hide inline newsletter promotions, not the sidebar or footer. */
@@ -25,6 +27,4 @@ article#story section[name="articleBody"] [data-testid="region"] > :has(button[d
 article#story section[name="articleBody"] p:not(:where(aside *, [aria-label="companion column"] *, #c-col-editors-picks *, figure *)) {
   font-size: clamp(1.0rem, 1rem + 0.3vw, 1.25rem) !important;
   line-height: 1.2 !important;
-  /* Dark grey pre-invert -> soft light grey (~#d4d4d4) instead of pure white. */
-  color: #2b2b2b !important;
 }
