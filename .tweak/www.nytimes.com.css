@@ -23,8 +23,8 @@ article#story section[name="articleBody"] [data-testid="region"] > :has(button[d
 
 /* Enlarge story text without restyling companion content or captions. */
 article#story section[name="articleBody"] p:not(:where(aside *, [aria-label="companion column"] *, #c-col-editors-picks *, figure *)) {
-  font-size: clamp(1.25rem, 1.125rem + 0.75vw, 1.5rem) !important;
-  line-height: 1.1 !important;
+  font-size: clamp(1.2rem, 1rem + 0.5vw, 1.4rem) !important;
+  line-height: 1.2 !important;
   /* Dark grey pre-invert -> soft light grey (~#d4d4d4) instead of pure white. */
   color: #2b2b2b !important;
 }
