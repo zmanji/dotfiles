@@ -6,16 +6,27 @@
  * so the homepage, section fronts and games are left alone. Uses a filter
  * rather than per-element colours because NYT's class names are generated
  * (css-xxxx) and churn.
+ *
+ * Mimics Safari's Adaptive Dark Mode: invert(1) hue-rotate(180deg) inverts
+ * lightness and keeps hue, so NYT's #121212 text becomes #ededed.
  */
 html:has(article#story) {
-  --dm-contrast: 0.86 !important;
-  filter: invert(1) hue-rotate(180deg) contrast(var(--dm-contrast)) !important;
-  background-color: #fff !important;
+  filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Undo the page filter (same steps reversed) so media keeps its real colours. */
+/* The filter turns #ccc into #333, the grey WebKit's dark-mode matrix gives
+ * white pages (instead of the filter's pure black).
+ */
+html:has(article#story),
+html:has(article#story) body {
+  background-color: #ccc !important;
+}
+
+/* The filter is its own inverse, so applying it again restores media.
+ * SVG images are left out so they get recoloured, as Safari does.
+ */
 html:has(article#story) :is(img:not([src*=".svg"]), video, canvas, iframe, svg image) {
-  filter: contrast(calc(1 / var(--dm-contrast))) hue-rotate(180deg) invert(1) !important;
+  filter: invert(1) hue-rotate(180deg) !important;
 }
 
 /* Hide inline newsletter promotions, not the sidebar or footer. */
