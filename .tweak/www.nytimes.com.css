@@ -8,14 +8,14 @@
  * (css-xxxx) and churn.
  */
 html:has(article#story) {
-  filter: invert(1) hue-rotate(180deg) contrast(0.86) !important;
+  --dm-contrast: 0.86 !important;
+  filter: invert(1) hue-rotate(180deg) contrast(var(--dm-contrast)) !important;
   background-color: #fff !important;
 }
 
-/* Do not invert media
- */
+/* Undo the page filter (same steps reversed) so media keeps its real colours. */
 html:has(article#story) :is(img:not([src*=".svg"]), video, canvas, iframe, svg image) {
-  filter: contrast(1.1628) hue-rotate(180deg) invert(1) !important;
+  filter: contrast(calc(1 / var(--dm-contrast))) hue-rotate(180deg) invert(1) !important;
 }
 
 /* Hide inline newsletter promotions, not the sidebar or footer. */
