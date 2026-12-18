@@ -28,7 +28,7 @@ html:has(article#story) {
  * The remap never clips, so it inverts exactly. SVG images are left out so
  * they get recoloured, as Safari does.
  */
-html:has(article#story) :is(img:not([src*=".svg"]), video, canvas, iframe, svg image) {
+html:has(article#story) :is(img:not([src*=".svg"]), video, canvas, iframe, svg image, nyt-betamax) {
   filter: brightness(calc(1 / var(--dm-brightness))) contrast(calc(1 / var(--dm-contrast))) hue-rotate(180deg) invert(1) !important;
 }
 
