@@ -1,0 +1,4 @@
+#!/bin/sh
+umask 077
+mkdir -p "$HOME/.run" || exit 1
+exec /usr/bin/fm serve --socket "$HOME/.run/fm.socket"

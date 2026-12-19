@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>zmanji.fm</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/socat</string>
+    <string>ACCEPT-FD:0,fork</string>
+    <string>UNIX-CONNECT:/Users/zmanji/.run/fm.socket</string>
+  </array>
+  <key>Sockets</key>
+  <dict>
+    <key>Listeners</key>
+    <dict>
+      <key>SockNodeName</key>
+      <string>127.1.0.3</string>
+      <key>SockServiceName</key>
+      <string>80</string>
+      <key>SockFamily</key>
+      <string>IPv4</string>
+    </dict>
+  </dict>
+  <key>inetdCompatibility</key>
+  <dict>
+    <key>Wait</key>
+    <true/>
+  </dict>
+  <key>StandardErrorPath</key>
+  <string>/tmp/zmanji.fm.stderr.log</string>
+</dict>
+</plist>
