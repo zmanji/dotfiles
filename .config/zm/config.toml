@@ -151,3 +151,5 @@ dpi = 1150
 smartshift = 4
 thumbwheel = "normal"
 buttons = "native"
+# A thumbwheel tap opens the window switcher (zm then sends the thumbwheel's scrolling).
+thumbwheel_tap = "window_switcher"
