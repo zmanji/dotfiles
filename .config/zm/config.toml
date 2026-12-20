@@ -134,7 +134,7 @@ groups = []
 
 [window_switcher]
 # ⌘Tab / ⌘⇧Tab: a list of windows, most recently used first; let go of ⌘ to switch.
-# zm takes ⌘Tab and ⌘` from macOS while this section is here; a mouse thumbwheel tap opens it too.
+# zm takes ⌘Tab and ⌘` from macOS while this section is here; a mouse gesture-button tap opens it too.
 
 [click]
 # Click mode (being tried out): labels on what can be clicked in the front window and the
@@ -151,9 +151,8 @@ dpi = 1150
 smartshift = 4
 thumbwheel = "normal"
 buttons = "native"
-# A thumbwheel tap opens the window switcher (zm then sends the thumbwheel's scrolling).
-thumbwheel_tap = "window_switcher"
 # Hold the gesture button and move: left/right tile the front window to that half (again:
 # 1/3, 2/3), up fills the screen, down opens App Exposé. Each step acts at once; keep
-# holding to go on.
+# holding to go on. A tap (press, no move) opens the window switcher.
 gesture_button = "gestures"
+gesture_tap = "window_switcher"
