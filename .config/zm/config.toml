@@ -150,9 +150,11 @@ serial = "2403AP0AT488"
 dpi = 1150
 smartshift = 4
 thumbwheel = "normal"
+# zm sends the thumbwheel's sideways scrolling, further on fast turns.
+thumbwheel_speedup = true
 buttons = "native"
 # Hold the gesture button and move: left/right tile the front window to that half (again:
-# 1/3, 2/3), up fills the screen, down opens App Exposé. Each step acts at once; keep
+# 1/3, 2/3), up opens Mission Control, down opens App Exposé. Each step acts at once; keep
 # holding to go on. A tap (press, no move) opens the window switcher.
 gesture_button = "gestures"
 gesture_tap = "window_switcher"
