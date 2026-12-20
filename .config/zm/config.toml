@@ -18,6 +18,7 @@ apps = [
   "com.mitchellh.ghostty",               # Ghostty
   "com.apple.Maps",                      # Apple Maps
   "com.apple.iCal",                      # Calendar
+  "com.apple.Terminal",                  # Terminal
 ]
 
 [quit_on_close]
