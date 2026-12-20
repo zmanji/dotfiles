@@ -64,7 +64,6 @@ def explodeUrl(url):
 
     url_parsed = urllib.parse.urlparse(url)
 
-    # This seems to infinite loop in certain cases so abort early with not nor
     if url_parsed.scheme not in ("http", "https"):
         return ret
 
@@ -74,7 +73,7 @@ def explodeUrl(url):
 
     path = posixpath.normpath(url_parsed.path)
     path_fragments = []
-    while path != "/":
+    while path not in ("", ".", "/", "//"):
         ( path, item ) = posixpath.split(path)
         path_fragments.insert(0, item)
 
