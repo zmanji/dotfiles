@@ -144,26 +144,10 @@ mx_master = Condition(
 mouse_forward = PointingButton(pointing_button="button5")
 mouse_back = PointingButton(pointing_button="button4")
 
+# The gesture button (button6) is free: zm's window switcher moved to a thumbwheel tap
+# ([mouse] thumbwheel_tap in zm's config). No Cmd-Tab or Cmd-` rules either: zm's
+# [window_switcher] takes Cmd-Tab, Cmd-` and their Shift forms itself.
 mouse_side = PointingButton(pointing_button="button6")
-
-
-def generate_cmd_window_switch() -> list[Rule]:
-    return [
-        # No Cmd-Tab or Cmd-` rules: zm's [window_switcher] takes Cmd-Tab, Cmd-` and their
-        # Shift forms itself. (A send_user_command rule would lift Cmd while Tab is held.)
-        Rule(
-            description="Use logitech mouse gesture button for zm's window switcher",
-            manipulators=[
-                Manipulator(
-                    conditions=[mx_master],
-                    _from=mouse_side,
-                    to=[
-                        zm_command("window_switcher", sticky=True)
-                    ],
-                )
-            ],
-        ),
-    ]
 
 
 def generate_internal_mods() -> list[Rule]:
@@ -772,7 +756,6 @@ def generate_rules() -> list[Rule]:
         + generate_spotify()
         + generate_imessage()
         + generate_internal_mods()
-        + generate_cmd_window_switch()
     )
 
 

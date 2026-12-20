@@ -2340,40 +2340,6 @@
                                 "type": "basic"
                             }
                         ]
-                    },
-                    {
-                        "description": "Use logitech mouse gesture button for zm's window switcher",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "description": "MX Master 3S (Bolt)",
-                                        "identifiers": [
-                                            {
-                                                "product_id": 50504,
-                                                "vendor_id": 1133
-                                            }
-                                        ]
-                                    }
-                                ],
-                                "from": {
-                                    "pointing_button": "button6"
-                                },
-                                "to": [
-                                    {
-                                        "send_user_command": {
-                                            "endpoint": "/Users/zmanji/Library/Application Support/zm/karabiner.sock",
-                                            "payload": {
-                                                "command": "window_switcher",
-                                                "sticky": true
-                                            }
-                                        }
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
                     }
                 ]
             },
