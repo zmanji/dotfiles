@@ -142,3 +142,12 @@ groups = []
 
 [scroll]
 enabled = true
+
+[mouse]
+# The MX Master 3S's own settings, set each time it connects
+# (it forgets them when switched off).
+serial = "2403AP0AT488"
+dpi = 1150
+smartshift = 4
+thumbwheel = "normal"
+buttons = "native"
