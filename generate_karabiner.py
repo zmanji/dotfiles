@@ -696,7 +696,7 @@ def generate_leader() -> list[Rule]:
                     to_if_alone=[zm_command("switcher")],
                     # Only a quick tap counts: holding left cmd longer (e.g. getting ready
                     # for cmd-tab, then letting go) opens nothing. Karabiner's default is 1000 ms.
-                    parameters={"basic.to_if_alone_timeout_milliseconds": 200},
+                    parameters={"basic.to_if_alone_timeout_milliseconds": 150},
                 ),
             ],
         ),
