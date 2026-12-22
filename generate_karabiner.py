@@ -328,6 +328,30 @@ def generate_spotify() -> list[Rule]:
     ]
 
 
+def generate_preview() -> list[Rule]:
+    cond = Condition(
+        _type="frontmost_application_if",
+        bundle_identifiers=["^com\\.apple\\.Preview$"],
+    )
+    return [
+        Rule(
+            description="[Preview] use C-j/C-k for next/previous page",
+            manipulators=[
+                Manipulator(
+                    conditions=[cond],
+                    _from=ctrl_j,
+                    to=[ToKey(key_code="down_arrow", modifiers=["option"])],
+                ),
+                Manipulator(
+                    conditions=[cond],
+                    _from=ctrl_k,
+                    to=[ToKey(key_code="up_arrow", modifiers=["option"])],
+                ),
+            ],
+        ),
+    ]
+
+
 def generate_slack() -> list[Rule]:
     cond = Condition(
         _type="frontmost_application_if",
@@ -754,6 +778,7 @@ def generate_rules() -> list[Rule]:
         + generate_discord()
         + generate_slack()
         + generate_spotify()
+        + generate_preview()
         + generate_imessage()
         + generate_internal_mods()
     )
