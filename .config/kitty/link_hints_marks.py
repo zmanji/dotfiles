@@ -53,6 +53,20 @@ def url_regex() -> re.Pattern[str]:
 CLOSERS = {'(': ')', '[': ']', '{': '}', '<': '>', '*': '*', '"': '"', "'": "'", '“': '”', '‘': '’'}
 
 
+def index_of_closing_bracket(text: str, opener: str, closer: str) -> int:
+    if opener not in '([{<':
+        return text.find(closer)
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch == opener:
+            depth += 1
+        elif ch == closer:
+            if depth == 0:
+                return i
+            depth -= 1
+    return -1
+
+
 def trim_url(text: str, s: int, e: int) -> tuple[int, int]:
     # Port of the "url" post-processor in kittens/hints/marks.go.
     if text[max(0, s - 5):s] == 'link:':  # asciidoc
@@ -62,9 +76,9 @@ def trim_url(text: str, s: int, e: int) -> tuple[int, int]:
     while e > s + 1 and text[e - 1] in ',.?!':
         e -= 1
     if s > 0 and (q := CLOSERS.get(text[s - 1])):
-        idx = text.find(q, s, e)
-        if idx > s:
-            e = idx
+        idx = index_of_closing_bracket(text[s:e], text[s - 1], q)
+        if idx > 0:
+            e = s + idx
     if text[e - 2:e] == '`_':  # reStructuredText
         e -= 2
     return s, e
