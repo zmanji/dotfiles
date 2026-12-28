@@ -120,7 +120,7 @@ apps = ["tailscale"]
 [switcher.apps]
 f = "org.mozilla.firefox"
 k = "net.kovidgoyal.kitty"
-sp = "com.spotify.client"
+sp = "rocks.spotifast.Spotifast"
 st = "com.markmcguill.strongbox.pro"
 m = "com.apple.MobileSMS"
 c = "com.zmanji.zmgpt"

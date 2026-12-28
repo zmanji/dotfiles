@@ -1,7 +1,7 @@
 # zmlaunch's config (see ~/code/zm/docs/zmlaunch.md). After editing: zmlaunch reload
 
 [launcher.aliases]
-sp = "Spotify"
+sp = "Spotifast"
 fi = "Firefox"
 ki = "kitty"
 vs = "Visual Studio Code"
