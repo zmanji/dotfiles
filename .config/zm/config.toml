@@ -6,6 +6,7 @@
 # Find an app's bundle ID with: osascript -e 'id of app "Name"'
 apps = [
   "com.spotify.client",                  # Spotify
+  "rocks.spotifast.Spotifast",           # Spotifast
   "com.grailr.CARROTweather",            # CARROT Weather (iPhone app)
   "com.apple.MobileSMS",                 # Messages
   "com.hnc.Discord",                     # Discord
