@@ -1,4 +1,4 @@
-"""Hint plain-text URLs *and* OSC 8 hyperlinks in a single pass.
+"""Hint plain-text URLs, OSC 8 hyperlinks *and* local paths in a single pass.
 
 kitty's hints kitten can do `--type url` (URLs printed as text) or
 `--type hyperlink` (OSC 8 links whose URL is hidden behind other text),
@@ -9,6 +9,8 @@ so it can't see the hyperlinks.
 This kitten works around that. It grabs the screen once *with* escape
 codes, saves it to a temp file for link_hints_marks.py to parse, and
 starts hints on that exact same text so the offsets line up.
+
+Paths printed as text are hinted too, if they exist on disk.
 
 Usage in kitty.conf (extra args are passed through to hints):
 

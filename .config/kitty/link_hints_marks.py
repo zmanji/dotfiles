@@ -1,12 +1,14 @@
 """Hints `--customize-processing` script used by link_hints.py.
 
-Marks both OSC 8 hyperlinks and URLs visible as text. The only extra
-argument is the path of a temp file holding the screen with escape codes
-(written by link_hints.py). The file is deleted after reading.
+Marks OSC 8 hyperlinks, URLs visible as text, and paths visible as text
+that exist on disk. The only extra argument is the path of a temp file
+holding the screen with escape codes (written by link_hints.py). The file
+is deleted after reading.
 """
 
 import os
 import re
+from pathlib import Path
 
 # Same escape-stripping pattern the hints kitten uses (kittens/hints/marks.go).
 ESCAPES = re.compile(r'\x1b(?:\[[0-9;:]*?m|\].*?\x1b\\)')
@@ -84,6 +86,25 @@ def trim_url(text: str, s: int, e: int) -> tuple[int, int]:
     return s, e
 
 
+# A run of characters likely to be a path, allowing soft wraps. Stopping at ':'
+# drops the line number from path:line. Paths containing spaces aren't found.
+PATH = re.compile(r"""(?:[^\s\0:;,|=`"'“”‘’()\[\]{}<>]|\r(?!\n))+""")
+
+
+def path_url(candidate: str, cwd: str) -> str | None:
+    """Return a file:// URL if candidate names something that exists."""
+    if not any(c.isalnum() for c in candidate):  # '/', '..', '~'
+        return None
+    path = os.path.join(cwd, os.path.expanduser(candidate))
+    # Without a slash only accept files with an extension, otherwise ordinary
+    # words that happen to match a directory name would get hints.
+    if '/' in candidate:
+        found = os.path.exists(path)
+    else:
+        found = '.' in candidate and os.path.isfile(path)
+    return Path(os.path.abspath(path)).as_uri() if found else None
+
+
 LAYOUT = '\0\r\n'
 
 
@@ -145,6 +166,21 @@ def mark(text, args, Mark, extra_cli_args, *a):
         if e - s < 3 or any(s < te and ts < e for ts, te in taken):
             continue
         spans.append((s, e, clean(text[s:e]), False))
+
+    # Relative paths resolve against the cwd of the window being hinted, which
+    # is where kitty starts the hints kitten.
+    cwd = os.getcwd()
+    taken = [(s, e) for s, e, _, _ in spans]
+    for m in PATH.finditer(text):
+        s, e = m.span()
+        while s < e and text[s] == '\r':
+            s += 1
+        while e > s and text[e - 1] in '\r.!?':
+            e -= 1
+        if s == e or any(s < te and ts < e for ts, te in taken):
+            continue
+        if url := path_url(clean(text[s:e]), cwd):
+            spans.append((s, e, url, False))
 
     spans.sort()
     for idx, (s, e, url, is_link) in enumerate(spans):
