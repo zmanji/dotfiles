@@ -11,6 +11,7 @@ apps = [
   "com.apple.MobileSMS",                 # Messages
   "com.hnc.Discord",                     # Discord
   "org.whispersystems.signal-desktop",   # Signal
+  "net.whatsapp.WhatsApp",               # WhatsApp
   "com.yahoo.finance",                   # Yahoo Finance (iPhone app)
   "com.markmcguill.strongbox.pro",       # Strongbox
   "com.apple.finder",                    # Finder
